@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<title>ТазаАуа — Қазақстанның ауасы</title>
+<meta name="description" content="Қазақстан қалаларының ауа сапасы: қазіргі PM2.5, болжам, серуенге қолайлы уақыт және кеңестер.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="index.html">
+<header id="nav"></header>
+
+<!-- 1. Hero -->
+<section class="hero-home">
+  <div class="scene shade-left" id="heroScene" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">ТазаАуа / Қазақстан 2026</p>
+      <h1 class="display">Таза ауамен<br>тыныс <em>алыңыз.</em></h1>
+      <p class="lead">Қазақстанның 12 қаласындағы ауа сапасы: қазіргі деңгей, 3 күндік болжам, серуендеу мен желдетуге ең қолайлы уақыт және отбасыңызға арналған кеңестер.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold btn-lg" href="monitor.html">Мониторды ашу <span data-icon="arrow"></span></a>
+        <a class="btn btn-lg" href="map.html">Картаны көру</a>
+      </div>
+    </div>
+
+    <aside class="story" aria-live="polite">
+      <div class="story-top">
+        <span class="live">Тікелей</span>
+        <select id="city" aria-label="Қала"></select>
+      </div>
+      <div id="live"><p class="loading">Деректер жүктелуде…</p></div>
+    </aside>
+  </div>
+  <div class="scroll-down"><span>Төмен</span><i></i></div>
+  <div class="float-tag" id="floatTag" hidden></div>
+</section>
+
+<main class="wrap">
+  <!-- 2. Ерекшеліктер жолағы -->
+  <div class="feature-bar">
+    <div><span data-icon="clock"></span><b>Нақты деректер</b><span>сағат сайын жаңарады</span></div>
+    <div><span data-icon="map"></span><b>12 қала</b><span>бір картада</span></div>
+    <div><span data-icon="users"></span><b>Жеке кеңестер</b><span>5 топқа арналған</span></div>
+    <div><span data-icon="bell"></span><b>Ескертулер</b><span>Telegram арқылы</span></div>
+  </div>
+
+  <!-- 3. Қалалар -->
+  <section class="section collection reveal">
+    <div class="collection-head">
+      <p class="kicker">Қалалар</p>
+      <h2 class="h2">Әр қаланың<br>өз ауасы.</h2>
+      <p class="section-lead" style="margin:0">Қазір ауасы ең лас төрт қала. Суреттегі тұманның қоюлығы нақты PM2.5 деңгейіне сай.</p>
+      <a class="link-arrow" href="map.html">Барлық қалалар <span data-icon="arrow"></span></a>
+    </div>
+    <div class="city-cards" id="cityCards"><p class="loading">Жүктелуде…</p></div>
+  </section>
+</main>
+
+<!-- 4. Spotlight -->
+<section class="spotlight section reveal" id="spot">
+  <div class="wrap spot-grid">
+    <div class="spot-visual">
+      <span class="spot-count" id="spotCount">01 / 12</span>
+      <div class="gauge">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <g class="ticks" id="ticks"></g>
+          <circle class="track" cx="100" cy="100" r="80" fill="none" stroke-width="2"/>
+          <circle class="arc" id="spotArc" cx="100" cy="100" r="80" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="502.65" stroke-dashoffset="502.65"/>
+        </svg>
+        <div class="gauge-center"><b id="spotNum">–</b><span>PM2.5 · мкг/м³</span></div>
+      </div>
+      <div class="floor"></div>
+    </div>
+    <div class="spot-info" id="spotInfo"><p class="loading">Жүктелуде…</p></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <!-- 5. Ластану көздері -->
+  <section class="section materials reveal">
+    <div>
+      <p class="kicker">Ластану көздері</p>
+      <h2 class="h2">Түтін.<br>Шаң. <em>Газ.</em></h2>
+      <p class="section-lead">Қыста қалаларды бес негізгі көз ластайды. Олардың қайсысы басым екенін тұрғындардың хабарламалары көрсетеді.</p>
+      <a class="btn" href="health.html">Денсаулыққа әсері <span data-icon="arrow"></span></a>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <!-- 6. Мәселе -->
+  <section class="section mega reveal">
+    <div class="mega-word" aria-hidden="true">Түтін</div>
+    <div class="mega-panel">
+      <div class="scene" id="megaScene" aria-hidden="true"></div>
+      <div class="mega-top">
+        <div class="tags"><span>таза ауа</span><span>тау самалы</span><span>денсаулық</span><span>болашақ</span></div>
+        <h2>Алматы</h2>
+        <p>Қыста қала таулардың етегінде түтін астында қалады. Суық ауа жерге жабысып, көмір мен көліктің түтіні тарамайды.</p>
+      </div>
+      <div class="mega-cols">
+        <div><b>6-орын</b><p>2026 жылғы 8 қаңтарда Алматы әлемдегі ең лас ірі қалалар арасында алтыншы болды.</p><small>The Astana Times, 2026</small></div>
+        <div><b>≈5 есе</b><p>Қазақстандағы орташа PM2.5 деңгейі ДДСҰ ұсынған нормадан шамамен бес есе жоғары.</p><small>IQAir 2025, The Astana Times</small></div>
+        <div><b>10,5%</b><p>2026–2030 жылдарға арналған «Таза ауа» жобасы улы шығарындыларды осыншама азайтуды көздейді.</p><small>The Astana Times, 2026</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6б. Шешім -->
+  <section class="section reveal">
+    <div class="band">
+      <div>
+        <p class="kicker">Басты шешім</p>
+        <h2>Көмірді газ бен электрге ауыстыру</h2>
+        <p>Қысқы түтіннің негізгі көзі — жеке үйлердің пештері мен көмір ЖЭО. Шешу жолдары, кім не істей алатыны және кезең-кезеңімен жоспар бір бетте.</p>
+        <a class="btn btn-gold" href="solutions.html">Шешімдерді көру <span data-icon="arrow"></span></a>
+      </div>
+      <ul>
+        <li><span data-icon="flame"></span>Жеке секторды газдандыру</li>
+        <li><span data-icon="factory"></span>ЖЭО-ны газға көшіру</li>
+        <li><span data-icon="bus"></span>Таза көлік</li>
+        <li><span data-icon="chart"></span>Ашық деректер мен бақылау</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Екі карточка -->
+  <section class="section duo reveal">
+    <div class="photo-card">
+      <div class="scene" id="duoScene1" aria-hidden="true"></div>
+      <div>
+        <p class="kicker">Халықтық мониторинг</p>
+        <h3>Түтін <em>көрдіңіз бе?</em></h3>
+        <p>Көмір пеші, қоқыс өртеу немесе түтіндеген көлік: бір минутта белгілеңіз. Аудандар бойынша жиынтық әкімдікке ластанудың негізгі көздерін көрсетеді.</p>
+      </div>
+      <div><a class="btn btn-gold" href="report.html">Хабарлау <span data-icon="arrow"></span></a></div>
+    </div>
+    <div class="photo-card">
+      <div class="scene" id="duoScene2" aria-hidden="true"></div>
+      <div>
+        <p class="kicker">Telegram-бот</p>
+        <h3>Ауа туралы <em>бірінші біліңіз.</em></h3>
+        <ul>
+          <li><span data-icon="clock"></span>Таңертеңгі шолу 07:00-де</li>
+          <li><span data-icon="bell"></span>Ластану күшейгенде ескерту</li>
+          <li><span data-icon="users"></span>Балаларға, демікпесі барларға кеңестер</li>
+        </ul>
+      </div>
+      <div><span id="botBtn"></span></div>
+    </div>
+  </section>
+</main>
+
+<footer id="foot"></footer>
+
+<script src="assets/common.js"></script>
+<script>
+let cityIdx = getCityIdx();
+let spotIdx = cityIdx;
+let data = null;
+
+// Бастапқы пейзаждар (деректер келгенше орташа тұман)
+mountScene($("heroScene"), 40, { seed: 21, sun: 0.72 });
+mountScene($("megaScene"), 140, { seed: 5, sun: 0.55 });
+mountScene($("duoScene1"), 90, { seed: 33, sun: 0.85 });
+mountScene($("duoScene2"), 8, { seed: 48, sun: 0.3, city: false });
+botButton($("botBtn"), "btn");
+
+// Ластану көздері
+const SOURCES = [["coal", "Көмір пештері"], ["tpp", "ЖЭО мен қазандықтар"], ["car", "Көліктер"], ["burn", "Қоқыс өртеу"], ["factory", "Өнеркәсіп"]];
+$("tiles").innerHTML = SOURCES.map(([k, label], i) => `<div class="tile">${textureSVG(k, i + 2)}<span>${label}</span></div>`).join("");
+
+// Spotlight шкаласының белгілері
+$("ticks").innerHTML = Array.from({ length: 60 }, (_, i) => {
+  const a = (i / 60) * Math.PI * 2, r1 = 92, r2 = i % 5 ? 95 : 99;
+  return `<line x1="${100 + r1 * Math.cos(a)}" y1="${100 + r1 * Math.sin(a)}" x2="${100 + r2 * Math.cos(a)}" y2="${100 + r2 * Math.sin(a)}"/>`;
+}).join("");
+
+function renderHero() {
+  const d = data[cityIdx];
+  const pm = d.current.pm2_5;
+  const lv = levelOf(pm);
+  setLevelColor(pm);
+  const c = CITIES[cityIdx];
+  mountScene($("heroScene"), pm, { seed: 21 + cityIdx, sun: 0.72, mountains: c.mountains !== false });
+  $("live").innerHTML = `
+    <div class="story-num"><b id="liveNum">0</b><span>PM2.5<br>мкг/м³</span></div>
+    <h3>${c.name}: <em>${lv.label.toLowerCase()}</em></h3>
+    <p>${whoText(pm).replace(/<\/?em>/g, "")}. Серуендеу мен желдетуге ең қолайлы уақыт: <b style="color:var(--text)">${bestLabel(d)}</b>.</p>
+    <div class="rule"></div>
+    <div class="story-foot">
+      <span class="sub" style="margin:0">${d.current.time.slice(11, 16)} бойынша · CAMS</span>
+      <a class="link-arrow" href="monitor.html?city=${cityIdx}">Толығырақ ${icon("arrow")}</a>
+    </div>`;
+  countUp($("liveNum"), pm);
+  const tag = $("floatTag");
+  tag.hidden = false;
+  tag.innerHTML = `<div><b>${c.mountains ? "Тау етегіндегі " : ""}${c.name}</b><span>PM2.5 ${fmt(pm)} · ${lv.label.toLowerCase()}</span></div>`;
+}
+
+function renderCards() {
+  const top = data.map((d, i) => ({ i, pm: d.current.pm2_5 })).sort((a, b) => b.pm - a.pm).slice(0, 4);
+  $("cityCards").innerHTML = top.map(({ i, pm }) => {
+    const lv = levelOf(pm);
+    return `<a class="city-card" href="monitor.html?city=${i}">
+      <div class="scene">${sceneSVG(pm, { seed: 60 + i, sun: 0.6, mountains: CITIES[i].mountains !== false })}</div>
+      <div class="cc-body">
+        <h3>${CITIES[i].name}${icon("arrow")}</h3>
+        <p class="pm"><b style="color:${lv.color}">${fmt(pm)}</b> мкг/м³</p>
+        <p>${lv.label}</p>
+      </div>
+    </a>`;
+  }).join("");
+}
+
+function renderSpot() {
+  const d = data[spotIdx];
+  const pm = d.current.pm2_5;
+  const li = levelIdx(pm);
+  const lv = LEVELS[li];
+  $("spot").style.setProperty("--lvl", lv.color);
+  $("spotCount").textContent = `${String(spotIdx + 1).padStart(2, "0")} / ${CITIES.length}`;
+  countUp($("spotNum"), pm);
+  const frac = Math.min(1, Math.sqrt(pm / 250));
+  $("spotArc").style.strokeDashoffset = 502.65 * (1 - Math.max(0.03, frac));
+  $("spotArc").style.stroke = lv.color;
+  $("spotInfo").innerHTML = `
+    <p class="kicker">Қала · ${String(spotIdx + 1).padStart(2, "0")}</p>
+    <h2>${CITIES[spotIdx].name}</h2>
+    <p class="desc">Қазір ауа: ${lv.label.toLowerCase()}. ${whoText(pm).replace(/<\/?em>/g, "")}. Серуенге ең қолайлы уақыт: ${bestLabel(d)}.</p>
+    <div class="specs">
+      <div><span>PM10</span><b>${fmt(d.current.pm10)}</b></div>
+      <div><span>NO₂</span><b>${fmt(d.current.nitrogen_dioxide)}</b></div>
+      <div><span>US AQI</span><b>${fmt(d.current.us_aqi)}</b></div>
+      <div><span>Деңгей</span><div class="lvl-dots">${LEVELS.map((l, k) => `<i class="${k === li ? "on" : ""}" style="background:${l.color};color:${l.color}" title="${l.label}"></i>`).join("")}</div></div>
+    </div>
+    <div class="spot-foot">
+      <div class="spot-price">${fmt(pm)}<small>мкг/м³</small></div>
+      <a class="btn" href="monitor.html?city=${spotIdx}">Болжамды көру</a>
+      <div class="arrows">
+        <button class="round" type="button" id="prev" aria-label="Алдыңғы қала">${icon("back")}</button>
+        <button class="round" type="button" id="next" aria-label="Келесі қала">${icon("arrow")}</button>
+      </div>
+    </div>`;
+  $("prev").onclick = () => { spotIdx = (spotIdx + CITIES.length - 1) % CITIES.length; renderSpot(); };
+  $("next").onclick = () => { spotIdx = (spotIdx + 1) % CITIES.length; renderSpot(); };
+}
+
+citySelect($("city"), cityIdx, (i) => { cityIdx = i; spotIdx = i; if (data) { renderHero(); renderSpot(); } });
+
+loadAir().then((d) => {
+  data = d;
+  renderHero();
+  renderCards();
+  renderSpot();
+}).catch((e) => {
+  $("live").innerHTML = airError(e);
+  $("cityCards").innerHTML = airError(e);
+  $("spotInfo").innerHTML = airError(e);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Бот токені — ешқашан GitHub-қа жүктелмейді
+token.txt
+**/token.txt
+.env
+
+# Claude Code жергілікті баптаулары
+.claude/
+
+# Python және уақытша файлдар
+__pycache__/
+*.pyc
+~$*
+Thumbs.db
+desktop.ini
+
+# Презентацияның тексеру суреттері (қайта жасалады)
+presentation/build/render/
+presentation/build/logo_spots.json

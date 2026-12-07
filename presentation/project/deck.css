@@ -1,0 +1,80 @@
+body { font-family: 'Inter', Arial, sans-serif; color: #f3ece2; }
+
+section {
+  counter-increment: page;
+  box-sizing: border-box;
+  padding: 128px 128px 160px;
+  background: #0e0b09;
+  color: #f3ece2;
+  display: flex;
+  flex-direction: column;
+}
+section.tone { background: linear-gradient(180deg, #1b140f 0%, #0e0b09 100%); }
+section.gold { background: linear-gradient(135deg, #dcbd8c 0%, #c19864 100%); color: #1b130c; }
+section.hero { padding: 128px; justify-content: flex-end; }
+
+/* Мәтін */
+.kicker { font-size: 24px; font-weight: 600; letter-spacing: 6px; text-transform: uppercase; color: #c9a472; margin: 0 0 28px; }
+.gold .kicker { color: #4a3420; }
+.display { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 150px; line-height: 0.95; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; margin: 0; }
+.display-accent { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 150px; line-height: 1.02; font-style: italic; font-weight: 400; color: #e5c897; margin: 0 0 40px; }
+.title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 88px; line-height: 1; font-weight: 500; text-transform: uppercase; margin: 0; }
+.title-accent { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 88px; line-height: 1.05; font-style: italic; font-weight: 400; color: #e5c897; margin: 0 0 52px; }
+.gold .title-accent { color: #4a3420; }
+.lead { font-size: 32px; line-height: 1.45; color: #b9ab98; margin: 0; max-width: 1180px; }
+.gold .lead { color: #2e2116; }
+.rule { width: 120px; height: 2px; background: #c9a472; margin: 0 0 36px; }
+.gold .rule { background: #4a3420; }
+
+/* Торлар мен карточкалар */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px; }
+.card { background: #1d1612; border: 1px solid #3b2f25; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; }
+.card .label { font-size: 24px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #9d8e7c; margin: 0 0 18px; }
+.card h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; line-height: 1.05; font-weight: 500; color: #f3ece2; margin: 0 0 16px; }
+.card .text { font-size: 26px; line-height: 1.45; color: #b9ab98; margin: 0; }
+.card .big { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 120px; line-height: 1; font-weight: 500; color: #e5c897; margin: 0 0 20px; }
+.card .src { font-size: 24px; color: #9d8e7c; margin: 24px 0 0; }
+.card.on { border: 1px solid #c9a472; background: #241b14; }
+.num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 56px; line-height: 1; color: #e5c897; margin: 0 0 22px; }
+.pill { font-size: 26px; line-height: 1.2; color: #f3ece2; background: #1d1612; border: 1px solid #5a4733; border-radius: 200px; padding: 16px 28px; margin: 0; }
+
+/* Бағандар (сызықпен) */
+.col { border-top: 2px solid #c9a472; padding-top: 26px; display: flex; flex-direction: column; }
+.gold .col { border-top: 2px solid #4a3420; }
+.col h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; line-height: 1.05; font-weight: 500; color: #f3ece2; margin: 0 0 12px; }
+.gold .col h3 { color: #1b130c; }
+.col .text { font-size: 26px; line-height: 1.45; color: #b9ab98; margin: 0; }
+.gold .col .text { color: #2e2116; }
+.col .num { margin: 0 0 14px; }
+.gold .col .num { color: #4a3420; }
+
+/* Ағын (қадамдар) */
+.flow { display: flex; gap: 20px; align-items: center; }
+.flow .card { flex: 1; align-self: stretch; }
+.arrow { width: 48px; height: 24px; background: #c9a472; flex: none; }
+
+/* Кесте */
+.tbl { width: 100%; font-family: 'Inter', Arial, sans-serif; font-size: 32px; color: #d9cdbd; }
+.tbl th { color: #e5c897; font-weight: 600; text-align: left; }
+.tbl .gold-cell { color: #e5c897; }
+
+/* Шағын тізім */
+.stack { display: flex; flex-direction: column; gap: 24px; }
+.pills { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+
+.card h3.price { color: #e5c897; }
+.col.now { border-top: 4px solid #e5c897; }
+
+/* Төменгі жолақ */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; align-items: center; }
+.foot p { font-size: 24px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #9d8e7c; margin: 0; }
+.gold .foot p { color: #4a3420; }
+.pg::after { content: counter(page, decimal-leading-zero) " / 14"; }
+
+/* Қозғалыс */
+.rise { animation: rise 800ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
+.fade { animation: fadein 1200ms ease both; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<title>Ауа мониторы — ТазаАуа</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="monitor.html">
+<header id="nav"></header>
+
+<main class="wrap">
+  <div class="page-head head-row">
+    <div>
+      <p class="kicker">Ауа мониторы</p>
+      <h1>Қазір және <em>алдағы 3 күн</em></h1>
+    </div>
+    <div class="controls">
+      <select id="city" aria-label="Қала"></select>
+      <button class="btn" id="refresh" type="button">Жаңарту</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="scene" id="monScene" aria-hidden="true"></div>
+    <div id="heroText"><p class="loading">Деректер жүктелуде…</p></div>
+    <div class="gauge" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <g class="ticks" id="ticks"></g>
+        <circle class="track" cx="100" cy="100" r="86" fill="none" stroke-width="2"/>
+        <circle class="arc" id="arc" cx="100" cy="100" r="86" fill="none" stroke-width="5"
+                stroke-linecap="round" stroke-dasharray="540.35" stroke-dashoffset="540.35"/>
+      </svg>
+      <div class="gauge-center"><b id="pmNum">–</b><span>PM2.5 · мкг/м³</span></div>
+    </div>
+  </section>
+
+  <div class="mon-grid">
+    <section class="card">
+      <h2 class="eyebrow">Сізге кеңестер</h2>
+      <div class="chips" id="profiles"></div>
+      <ul class="advice" id="advice"></ul>
+      <p class="sub"><a href="health.html">Қалай қорғануға болады →</a></p>
+    </section>
+    <section class="card">
+      <h2 class="eyebrow">Серуен мен желдетуге қолайлы уақыт</h2>
+      <div id="window"><p class="loading">Есептелуде…</p></div>
+    </section>
+    <section class="card">
+      <h2 class="eyebrow">Ластанудың шыңы</h2>
+      <div id="worst"><p class="loading">Есептелуде…</p></div>
+    </section>
+  </div>
+
+  <section class="card chart-card">
+    <h2 class="eyebrow">PM2.5 болжамы · 3 күн · мкг/м³</h2>
+    <canvas class="chart" id="chart"></canvas>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2 class="eyebrow">Қазақстан қалаларының рейтингі · қазір</h2>
+      <div class="rank" id="ranking"><p class="loading">Жүктелуде…</p></div>
+    </section>
+    <div style="display:grid;gap:18px">
+      <section class="card cta-card">
+        <h3>Түтін көрдіңіз бе?</h3>
+        <p>Мұржадан шыққан қара түтінді, қоқыс өртеуді немесе түтіндеген көлікті белгілеңіз. Бұл ластану көздерінің картасын жасауға көмектеседі.</p>
+        <div><a class="btn btn-primary" href="report.html">Хабарлау →</a></div>
+      </section>
+      <section class="card cta-card">
+        <h3>Картадан қараңыз</h3>
+        <p>Барлық 12 қаланың ауасы бір картада, түсі ластану деңгейін көрсетеді.</p>
+        <div><a class="btn" href="map.html">Картаны ашу →</a></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer id="foot"></footer>
+
+<script src="assets/common.js"></script>
+<script>
+const PROFILES = [
+  { key: "all", label: "Барлығы" },
+  { key: "kids", label: "Балалар" },
+  { key: "asthma", label: "Демікпе / аллергия" },
+  { key: "sport", label: "Далада спорт" },
+  { key: "preg", label: "Жүкті әйелдер / егде жастағылар" },
+];
+
+const ADVICE = {
+  good: {
+    all: ["Пәтерді желдетуге тамаша сәт.", "Далада серуендеу мен спортқа шектеу жоқ."],
+    kids: ["Қалағаныңызша серуендей беріңіз.", "Арбамен серуендеуге қолайлы уақыт."],
+    asthma: ["Ауа таза, әдеттегідей серуендеуге болады.", "Ингаляторды әдеттегідей жаныңызда ұстаңыз."],
+    sport: ["Жүгіруге немесе жаттығуға тамаша жағдай."],
+    preg: ["Серуендеуге шектеу жоқ, бөлмелерді желдетіңіз."],
+  },
+  moderate: {
+    all: ["Көпшілік әдеттегідей серуендей алады.", "Қысқа желдетіңіз, 10–15 минут."],
+    kids: ["Серуендеуге болады, бірақ көлігі көп жолдардан аулақ болыңыз.", "Трассадан алыс балалар алаңын таңдаңыз."],
+    asthma: ["Даладағы ұзақ жүктемені азайтыңыз.", "Жөтел немесе ентігу пайда болса, үйге қайтыңыз."],
+    sport: ["Жаттығуға болады, бірақ жол жиегін емес, саябақты таңдаңыз."],
+    preg: ["Жолдан алыс саябақтарда серуендеңіз."],
+  },
+  sensitive: {
+    all: ["Терезелерді жабық ұстаған дұрыс.", "Ауа тазартқышыңыз болса, қосыңыз."],
+    kids: ["Серуенді 30–40 минутқа дейін қысқартыңыз.", "Белсенді ойындарды бөлме ішіне көшірген дұрыс."],
+    asthma: ["Далада FFP2/KN95 респираторын киіңіз.", "Ингалятор әрдайым жаныңызда болсын, ұзақ серуенді кейінге қалдырыңыз."],
+    sport: ["Қарқынды жаттығуды залға көшіріңіз."],
+    preg: ["Тек қажет болғанда шығыңыз, респиратормен шыққан дұрыс."],
+  },
+  unhealthy: {
+    all: ["Далада болу уақытын шектеңіз, FFP2/KN95 респираторын киіңіз.", "Терезелерді жабыңыз, ауа тазартқышты қосыңыз.", "Ауа жақсарғанша желдетпеңіз."],
+    kids: ["Серуенді тоқтатқан немесе 15 минутқа дейін қысқартқан жөн.", "Балабақшаларда ойындар тек бөлме ішінде."],
+    asthma: ["Үйде болыңыз, терезелерді жабық ұстаңыз.", "Жағдайыңыз нашарласа, дәрігерге қаралыңыз."],
+    sport: ["Тек зал. Қазір далада жаттығу зиянды."],
+    preg: ["Ауа тазартқышы бар бөлмеде болыңыз."],
+  },
+  very: {
+    all: ["Аса қажет болмаса, далаға шықпаңыз.", "Далада тек FFP2/KN95 немесе одан жоғары респиратор киіңіз.", "Ауа тазартқышты толық қуатқа қосыңыз, терезелер жабық болсын."],
+    kids: ["Балалар бөлме ішінде болуы керек."],
+    asthma: ["Үйде болыңыз. Ентігу болса, 103-ке хабарласыңыз."],
+    sport: ["Даладағы кез келген жүктемені тоқтатыңыз."],
+    preg: ["Үйде болыңыз, денсаулығыңызды бақылаңыз."],
+  },
+  hazard: {
+    all: ["Қауіпті деңгей: бөлме ішінде болыңыз.", "Терезе мен есікті жабыңыз, ауа тазартқышты қосыңыз.", "Жағдайыңыз нашарласа, 103-ке хабарласыңыз."],
+    kids: ["Балалар тек бөлме ішінде."],
+    asthma: ["Үйде болыңыз. Ентігу болса, 103-ке хабарласыңыз."],
+    sport: ["Кез келген жүктемені тоқтатыңыз."],
+    preg: ["Үйде болыңыз, жағдайыңыз нашарласа, 103-ке хабарласыңыз."],
+  },
+};
+
+const ARC_LEN = 2 * Math.PI * 86;
+const state = { data: null, cityIdx: getCityIdx(), profile: store("taza-profile") || "all" };
+
+async function load(force) {
+  try {
+    state.data = await loadAir(force);
+    render();
+  } catch (e) {
+    $("heroText").innerHTML = airError(e);
+  }
+}
+
+function render() {
+  const d = state.data[state.cityIdx];
+  setLevelColor(d.current.pm2_5);
+  renderHero(d);
+  renderAdvice(d);
+  renderWindows(d);
+  renderChart(d);
+  $("ranking").innerHTML = rankingHTML(state.data, state.cityIdx);
+}
+
+function renderHero(d) {
+  const pm = d.current.pm2_5;
+  const lv = levelOf(pm);
+  const bestText = bestLabel(d);
+  mountScene($("monScene"), pm, { seed: 21 + state.cityIdx, sun: 0.62, mountains: CITIES[state.cityIdx].mountains !== false });
+  $("heroText").innerHTML = `
+    <h2 class="city-name">${CITIES[state.cityIdx].name}</h2>
+    <span class="badge">${lv.label}</span>
+    <p class="who-big">${whoText(pm)}</p>
+    <p class="hero-sub">${d.current.time.slice(11, 16)} бойынша · ДДСҰ ұсынысы: тәулігіне ${WHO_DAILY} мкг/м³</p>
+    <div class="kpis">
+      <div class="kpi"><span>PM10</span><b>${fmt(d.current.pm10)}</b></div>
+      <div class="kpi"><span>NO₂</span><b>${fmt(d.current.nitrogen_dioxide)}</b></div>
+      <div class="kpi"><span>US AQI</span><b>${fmt(d.current.us_aqi)}</b></div>
+      <div class="kpi"><span>Серуенге</span><b>${bestText}</b></div>
+    </div>`;
+  countUp($("pmNum"), pm);
+  const frac = Math.min(1, Math.sqrt(pm / 250));
+  $("arc").style.strokeDashoffset = ARC_LEN * (1 - Math.max(0.03, frac));
+}
+
+function renderAdvice(d) {
+  $("profiles").innerHTML = PROFILES.map((p) =>
+    `<button type="button" class="chip btn" data-p="${p.key}" aria-pressed="${p.key === state.profile}">${p.label}</button>`
+  ).join("");
+  const lv = levelOf(d.current.pm2_5);
+  const list = ADVICE[lv.key][state.profile] || ADVICE[lv.key].all;
+  $("advice").innerHTML = list.map((t) => `<li>${t}</li>`).join("");
+}
+
+function pill(v) {
+  const lv = levelOf(v);
+  return `<span class="pill-val" style="background:${lv.color}22;color:${lv.color};border:1px solid ${lv.color}55">${fmt(v)} мкг/м³ · ${lv.label.toLowerCase()}</span>`;
+}
+
+function renderWindows(d) {
+  const { best, worst } = bestAndWorst(d);
+  const t = d.hourly.time;
+  const today = d.current.time.slice(0, 10);
+  if (best) {
+    const h2 = String(+t[best.i].slice(11, 13) + 2).padStart(2, "0") + ":00";
+    $("window").innerHTML = `
+      <div class="day">${dayLabel(t[best.i], today)}</div>
+      <div class="big-time">${t[best.i].slice(11, 16)}–${h2}</div>
+      ${pill(best.avg)}
+      <p class="sub">Алдағы 36 сағаттағы 07:00–22:00 аралығы ішіндегі ең таза 2 сағат.</p>`;
+  } else {
+    $("window").innerHTML = '<p class="sub">Алдағы сағаттарда күндізгі қолайлы уақыт жоқ.</p>';
+  }
+  if (worst) {
+    $("worst").innerHTML = `
+      <div class="day">${dayLabel(t[worst.i], today)}</div>
+      <div class="big-time">${t[worst.i].slice(11, 16)}</div>
+      ${pill(worst.v)}
+      <p class="sub">Қыста шың әдетте кешке, жеке секторда пештер көмірмен жағылатын кезде болады. Бұл уақытта терезелерді жабыңыз.</p>`;
+  }
+}
+
+function roundRectTop(ctx, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h);
+  ctx.beginPath();
+  ctx.moveTo(x, y + h);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function renderChart(d) {
+  const canvas = $("chart");
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, w, h);
+
+  const pm = d.hourly.pm2_5.map((v) => v ?? 0);
+  const t = d.hourly.time;
+  const padL = 34, padB = 24, padT = 10;
+  const max = Math.max(WHO_DAILY * 1.6, ...pm) * 1.12;
+  const plotW = w - padL - 4, plotH = h - padB - padT;
+  const bw = plotW / pm.length;
+  const y = (v) => padT + plotH - (v / max) * plotH;
+  const ci = currentIndex(d);
+
+  ctx.font = "500 11px Inter, system-ui, sans-serif";
+  ctx.fillStyle = "#807262";
+  ctx.strokeStyle = "rgba(243,226,200,0.07)";
+  ctx.lineWidth = 1;
+  const step = max > 150 ? 50 : max > 60 ? 20 : 10;
+  for (let v = 0; v <= max; v += step) {
+    ctx.beginPath(); ctx.moveTo(padL, y(v)); ctx.lineTo(w - 4, y(v)); ctx.stroke();
+    ctx.fillText(v, 4, y(v) + 4);
+  }
+
+  ctx.fillStyle = "rgba(243,226,200,0.025)";
+  ctx.fillRect(padL, padT, ci * bw, plotH);
+
+  pm.forEach((v, i) => {
+    const color = levelOf(v).color;
+    const x = padL + i * bw;
+    const g = ctx.createLinearGradient(0, y(v), 0, padT + plotH);
+    g.addColorStop(0, color);
+    g.addColorStop(1, color + "22");
+    ctx.fillStyle = g;
+    ctx.globalAlpha = i < ci ? 0.35 : 1;
+    roundRectTop(ctx, x + 1, y(v), Math.max(1, bw - 2), padT + plotH - y(v), 3);
+  });
+  ctx.globalAlpha = 1;
+
+  ctx.fillStyle = "#b5a795";
+  t.forEach((s, i) => {
+    const hh = s.slice(11, 13);
+    const x = padL + i * bw;
+    if (hh === "00") {
+      ctx.strokeStyle = "rgba(243,226,200,0.14)";
+      ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
+      ctx.fillText(s.slice(8, 10) + "." + s.slice(5, 7), x + 4, h - 6);
+    } else if (hh === "12" && w > 460) {
+      ctx.fillText("12:00", x - 12, h - 6);
+    }
+  });
+
+  const nx = padL + ci * bw + bw / 2;
+  ctx.strokeStyle = "#e5c897";
+  ctx.lineWidth = 1.5;
+  ctx.shadowColor = "#e5c897"; ctx.shadowBlur = 10;
+  ctx.beginPath(); ctx.moveTo(nx, padT); ctx.lineTo(nx, padT + plotH); ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#e5c897";
+  ctx.font = "600 10px Inter, system-ui, sans-serif";
+  ctx.fillText("Қ А З І Р", Math.min(nx + 6, w - 60), padT + 10);
+
+  ctx.setLineDash([6, 5]);
+  ctx.strokeStyle = "#f3ece2";
+  ctx.globalAlpha = 0.7;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(padL, y(WHO_DAILY)); ctx.lineTo(w - 4, y(WHO_DAILY)); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.globalAlpha = 1;
+
+  $("legend").innerHTML = LEVELS.map((l) => `<span><i style="background:${l.color}"></i>${l.label}</span>`).join("")
+    + '<span>– – ДДСҰ нормасы</span><span style="color:var(--brand)">| қазір</span>';
+}
+
+function selectCity(i) {
+  state.cityIdx = i;
+  $("city").value = i;
+  setCityIdx(i);
+  history.replaceState(null, "", "?city=" + i);
+  if (state.data) render();
+}
+
+citySelect($("city"), state.cityIdx, selectCity);
+$("ranking").addEventListener("click", (e) => {
+  const row = e.target.closest("[data-i]");
+  if (row) selectCity(+row.dataset.i);
+});
+$("profiles").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-p]");
+  if (!b) return;
+  state.profile = b.dataset.p;
+  store("taza-profile", state.profile);
+  renderAdvice(state.data[state.cityIdx]);
+});
+$("refresh").addEventListener("click", () => load(true));
+window.addEventListener("resize", () => { if (state.data) renderChart(state.data[state.cityIdx]); });
+
+$("ticks").innerHTML = Array.from({ length: 60 }, (_, i) => {
+  const a = (i / 60) * Math.PI * 2, r1 = 96, r2 = i % 5 ? 99 : 103;
+  return `<line x1="${100 + r1 * Math.cos(a)}" y1="${100 + r1 * Math.sin(a)}" x2="${100 + r2 * Math.cos(a)}" y2="${100 + r2 * Math.sin(a)}"/>`;
+}).join("");
+mountScene($("monScene"), 40, { seed: 21 + state.cityIdx, sun: 0.62 });
+
+load();
+setInterval(() => load(true), 30 * 60 * 1000);
+</script>
+</body>
+</html>

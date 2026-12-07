@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<title>Түтін туралы хабарлау — ТазаАуа</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="report.html">
+<header id="nav"></header>
+
+<main class="wrap">
+  <div class="page-head" data-pm="110" data-seed="9" data-sun="0.3">
+    <p class="kicker">Халықтық мониторинг</p>
+    <h1>Түтін туралы <em>хабарлаңыз</em></h1>
+    <p class="lead">Мұржадан шыққан қара түтінді, өртеніп жатқан қоқысты немесе түтіндеген көлікті көрдіңіз бе? Белгілеп қойыңыз. Аудандар бойынша жиынтық әкімдік пен экологтарға ластанудың негізгі көздерін табуға көмектеседі.</p>
+  </div>
+
+  <div class="grid2">
+    <section class="card">
+      <h2 class="eyebrow">Жаңа хабарлама</h2>
+      <form class="report" id="reportForm">
+        <select id="rCity" aria-label="Қала" required></select>
+        <select id="rType" required aria-label="Түтін түрі">
+          <option value="">Не көріп тұрсыз?</option>
+          <option>Көмір пеші / мұржадан түтін</option>
+          <option>Қоқыс немесе жапырақ өртеу</option>
+          <option>Түтіндеген көлік</option>
+          <option>Кәсіпорын / ЖЭО шығарындысы</option>
+          <option>Басқа</option>
+        </select>
+        <input id="rPlace" placeholder="Аудан немесе көше" required maxlength="80" aria-label="Аудан немесе көше">
+        <textarea id="rNote" rows="3" placeholder="Түсініктеме (міндетті емес)" maxlength="300" aria-label="Түсініктеме"></textarea>
+        <button class="btn btn-primary btn-lg" type="submit">Хабарлама жіберу</button>
+      </form>
+      <p class="toast" id="toast" role="status"></p>
+      <p class="sub">MVP нұсқасында хабарламалар тек осы браузерде сақталады. Келесі кезеңде олар ортақ серверге жиналып, әкімдікке арналған картаға түседі.</p>
+    </section>
+
+    <section class="card">
+      <h2 class="eyebrow" id="statsTitle">Жиынтық</h2>
+      <div class="type-bars" id="typeBars"></div>
+      <h2 class="eyebrow" style="margin-top:22px">Соңғы хабарламалар</h2>
+      <ul class="reports" id="reports"></ul>
+    </section>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">Неге бұл маңызды</h2>
+    <div class="grid3">
+      <div class="card tip">
+        <div class="ico" data-icon="search"></div>
+        <h3>Дауды шешеді</h3>
+        <p>Мамандар ластанудың басты себебі туралы әлі келісе алмай жүр: көліктер ме, әлде көмір пештері ме? Тұрғындардың нақты белгілері бұл сұраққа жауап беруге көмектеседі.</p>
+      </div>
+      <div class="card tip">
+        <div class="ico" data-icon="map"></div>
+        <h3>Ыстық нүктелерді көрсетеді</h3>
+        <p>Бір көшеден бірнеше хабарлама келсе, бұл нақты мәселе. Әкімдік пен экологтар тексеруді сол жерден бастай алады.</p>
+      </div>
+      <div class="card tip">
+        <div class="ico" data-icon="users"></div>
+        <h3>Қоғамды біріктіреді</h3>
+        <p>Әр хабарлама — таза ауаға қосылған үлес. Бірлесіп жиналған деректер шешім қабылдаушыларға дәлел болады.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="foot"></footer>
+
+<script src="assets/common.js"></script>
+<script>
+let cityIdx = getCityIdx();
+
+function renderReports() {
+  const all = store("taza-reports") || [];
+  const city = CITIES[cityIdx].name;
+  const mine = all.filter((r) => r.city === city);
+  $("statsTitle").textContent = `Жиынтық: ${city} (${mine.length})`;
+  const byType = {};
+  mine.forEach((r) => { byType[r.type] = (byType[r.type] || 0) + 1; });
+  const entries = Object.entries(byType).sort((a, b) => b[1] - a[1]);
+  const max = Math.max(1, ...entries.map((e) => e[1]));
+  $("typeBars").innerHTML = entries.length
+    ? entries.map(([k, v]) => `<div class="type-bar"><span>${esc(k)}<b>${v}</b></span>
+        <div class="track"><div class="fill" style="width:${(v / max) * 100}%"></div></div></div>`).join("")
+    : '<p class="sub" style="margin:0">Бұл қалада әзірге хабарлама жоқ. Бірінші болыңыз.</p>';
+  $("reports").innerHTML = mine.slice(-20).reverse().map((r) => `
+    <li><b>${esc(r.type)}</b> · ${esc(r.place)}${r.note ? " · " + esc(r.note) : ""}<br>
+    <small>${new Date(r.at).toLocaleString("kk-KZ")}${r.pm != null ? " · хабарлама кезіндегі PM2.5: " + fmt(r.pm) : ""}</small></li>`).join("");
+}
+
+citySelect($("rCity"), cityIdx, (i) => { cityIdx = i; renderReports(); });
+
+$("reportForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  let pm = null;
+  try { pm = (await loadAir())[cityIdx].current.pm2_5; } catch (err) { /* PM2.5-сіз сақтаймыз */ }
+  const all = store("taza-reports") || [];
+  all.push({
+    city: CITIES[cityIdx].name,
+    type: $("rType").value,
+    place: $("rPlace").value.trim(),
+    note: $("rNote").value.trim(),
+    pm,
+    at: Date.now(),
+  });
+  store("taza-reports", all);
+  e.target.reset();
+  $("rCity").value = cityIdx;
+  $("toast").textContent = "Рақмет! Хабарлама жазылды.";
+  setTimeout(() => { $("toast").textContent = ""; }, 4000);
+  renderReports();
+});
+
+renderReports();
+</script>
+</body>
+</html>
