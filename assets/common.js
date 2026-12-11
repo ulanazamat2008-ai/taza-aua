@@ -260,6 +260,8 @@ function sceneSVG(pm, opts) {
 function mountScene(el, pm, opts) {
   if (!el) return;
   el.innerHTML = sceneSVG(pm, opts);
+  el.dataset.pm = pm;
+  if (el._atmos) el.appendChild(el._atmos.canvas);
 }
 
 // ---------- Түтін көздерінің текстуралары ----------
@@ -466,6 +468,7 @@ function renderChrome() {
     const sc = document.createElement("div");
     sc.className = "scene shade";
     sc.setAttribute("aria-hidden", "true");
+    sc.dataset.pm = +head.dataset.pm || 40;
     sc.innerHTML = sceneSVG(+head.dataset.pm || 40, {
       seed: +head.dataset.seed || 11 + k,
       city: head.dataset.city !== "false",

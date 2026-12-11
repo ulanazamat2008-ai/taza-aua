@@ -49,6 +49,9 @@
     <div><span data-icon="bell"></span><b>Ескертулер</b><span>Telegram арқылы</span></div>
   </div>
 
+  <!-- 2б. Қалалардың тікелей жүгіртпе жолы -->
+  <div class="ticker bleed" id="ticker" hidden></div>
+
   <!-- 3. Қалалар -->
   <section class="section collection reveal">
     <div class="collection-head">
@@ -103,9 +106,9 @@
         <p>Қыста қала таулардың етегінде түтін астында қалады. Суық ауа жерге жабысып, көмір мен көліктің түтіні тарамайды.</p>
       </div>
       <div class="mega-cols">
-        <div><b>6-орын</b><p>2026 жылғы 8 қаңтарда Алматы әлемдегі ең лас ірі қалалар арасында алтыншы болды.</p><small>The Astana Times, 2026</small></div>
-        <div><b>≈5 есе</b><p>Қазақстандағы орташа PM2.5 деңгейі ДДСҰ ұсынған нормадан шамамен бес есе жоғары.</p><small>IQAir 2025, The Astana Times</small></div>
-        <div><b>10,5%</b><p>2026–2030 жылдарға арналған «Таза ауа» жобасы улы шығарындыларды осыншама азайтуды көздейді.</p><small>The Astana Times, 2026</small></div>
+        <div><b><span data-count="6">6</span>-орын</b><p>2026 жылғы 8 қаңтарда Алматы әлемдегі ең лас ірі қалалар арасында алтыншы болды.</p><small>The Astana Times, 2026</small></div>
+        <div><b>≈<span data-count="5">5</span> есе</b><p>Қазақстандағы орташа PM2.5 деңгейі ДДСҰ ұсынған нормадан шамамен бес есе жоғары.</p><small>IQAir 2025, The Astana Times</small></div>
+        <div><b><span data-count="10,5">10,5</span>%</b><p>2026–2030 жылдарға арналған «Таза ауа» жобасы улы шығарындыларды осыншама азайтуды көздейді.</p><small>The Astana Times, 2026</small></div>
       </div>
     </div>
   </section>
@@ -158,6 +161,7 @@
 <footer id="foot"></footer>
 
 <script src="assets/common.js"></script>
+<script src="assets/live.js"></script>
 <script>
 let cityIdx = getCityIdx();
 let spotIdx = cityIdx;
@@ -257,6 +261,7 @@ loadAir().then((d) => {
   renderHero();
   renderCards();
   renderSpot();
+  TazaLive.ticker($("ticker"), d);
 }).catch((e) => {
   $("live").innerHTML = airError(e);
   $("cityCards").innerHTML = airError(e);
