@@ -16,3 +16,6 @@ desktop.ini
 # Презентацияның тексеру суреттері (қайта жасалады)
 presentation/build/render/
 presentation/build/logo_spots.json
+
+# Бот пайдаланушыларының деректері (chat id, баптаулар)
+bot/data.json

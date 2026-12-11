@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0e0b09">
 <title>Денсаулық — ТазаАуа</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,6 +103,13 @@
     <div class="callout" style="margin-top:22px"><p>Ентігу, кеуденің ауыруы немесе қатты жөтел болса, дәрігерге қаралыңыз. Жедел жағдайда <b>103</b> нөміріне хабарласыңыз. Бұл беттегі ақпарат жалпы сипатта және дәрігердің кеңесін алмастырмайды.</p></div>
   </section>
 
+  <section class="section reveal">
+    <p class="kicker">Құрал</p>
+    <h2 class="section-title">Тыныс <em>калькуляторы</em></h2>
+    <p class="section-lead">Далада қанша уақыт болатыныңызды таңдаңыз: өкпеге қанша ұсақ бөлшек түсетінін және ол неше темекіге тең екенін көресіз.</p>
+    <div class="card calc" id="calc"></div>
+  </section>
+
   <section class="section">
     <div class="band">
       <div>
@@ -115,6 +125,7 @@
 
 <script src="assets/common.js"></script>
 <script src="assets/live.js"></script>
+<script src="assets/tools.js"></script>
 <script>
 const ACTIONS = {
   good: "Шектеу жоқ. Пәтерді желдетіп, далада серуендеңіз.",
@@ -134,6 +145,7 @@ $("levelsTable").innerHTML = LEVELS.map((l) => {
     <td>${ACTIONS[l.key]}</td>
   </tr>`;
 }).join("");
+TazaTools.calculator($("calc"));
 </script>
 </body>
 </html>
